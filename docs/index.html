@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10283f">
+<meta name="description" content="도로 경로와 기상, 과거 사고 지점을 함께 보는 RouteGuard">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./style.css">
+<title>RouteGuard</title></head><body>
+<header class="hero"><img src="./icons/icon-192.png" alt=""><div><h1>RouteGuard</h1><p>도로 경로 · 기상 · 사고 브리핑</p></div></header>
+<main><nav id="steps" aria-label="진행 단계"></nav>
+<section id="setup"><h2>출발지와 목적지</h2><p class="muted">주소를 검색하거나 지도에서 위치를 찍어 주세요.</p>
+<div class="card"><form id="originForm"><label for="originQuery">출발지 주소·장소</label><div class="search"><input id="originQuery" placeholder="예: 서울시청" required><button>검색</button></div></form><button type="button" class="secondary" id="useLocation">현재 위치를 출발지로 사용</button><p class="muted" id="gpsStatus" role="status"></p><div id="originResults"></div><p class="chosen" id="originLabel"></p></div>
+<div class="card"><form id="destForm"><label for="destQuery">목적지 주소·장소</label><div class="search"><input id="destQuery" placeholder="예: 광화문광장" required><button>검색</button></div></form><div id="destResults"></div><p class="chosen" id="destLabel"></p></div>
+<details id="pinDetails" class="card"><summary>지도에서 위치 선택</summary>
+<label for="pinTarget">선택 대상</label><select id="pinTarget"><option value="origin">출발지</option><option value="dest">목적지</option></select>
+<p class="muted">지도를 확대하고 움직여 가운데 십자선에 위치를 맞추세요. 지도를 누르면 해당 지점이 가운데로 이동합니다.</p>
+<div class="pin-wrap"><div id="pinMap" class="map"></div><span class="crosshair" aria-hidden="true">＋</span></div>
+<p id="pinCoords" class="muted" aria-live="polite"></p><button type="button" class="primary" id="applyPin">가운데 위치 확정</button></details>
+<p class="muted" id="dataStatus">공공 사고 자료 불러오는 중</p><button class="primary" id="findRoutes">경로 및 기상 조회 →</button></section>
+<section id="choices" hidden><h2>경로 선택</h2><p class="muted">OSRM 도로 경로입니다. 실시간 교통은 반영하지 않습니다.</p><div id="routeList"></div><div id="choiceMap" class="map"></div><button class="secondary" id="backSetup">← 위치 수정</button><button class="primary" id="showBrief">안전 브리핑 보기 →</button></section>
+<section id="brief" hidden><h2>안전 브리핑</h2><div id="weather" class="card"></div><div id="metrics" class="metrics"></div><div id="briefMap" class="map"></div>
+<p class="legend"><span class="red">● 사망 기록</span> <span class="orange">● 중상 기록</span> <span class="yellow">● 기타 기록</span></p>
+<p class="muted">색상은 과거 피해 기록 기준입니다. 자료가 없는 곳도 사고 위험은 존재합니다.</p><h3>경로 주변 주의 지점</h3><div id="cautions"></div>
+<button class="secondary" id="speak">🔊 음성 안내</button><button class="secondary" id="backChoices">← 경로 선택</button><button class="primary" id="restart">처음부터 다시</button></section>
+<p role="status" id="status"></p><footer>사고 자료 · 한국도로공사 고속도로 2023~2025년 4,458건 및 보행 등 2024년 다발지점 499개. 일반도로 전체 자료는 포함되지 않습니다. 기상은 모델 추정값입니다. 점수와 주의 문구는 참고용입니다.
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://www.data.go.kr/data/15029185/standard.do">공공데이터포털</a> · <a href="https://www.data.go.kr/data/15164206/fileData.do">한국도로공사</a> · OSRM</p></footer></main>
+<script src="./vendor/leaflet.js"></script><script src="./app.js"></script></body></html>
