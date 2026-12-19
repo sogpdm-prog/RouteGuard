@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.pyc
+.streamlit/secrets.toml
+app_before_*.py
+*.bak
+android/.gradle/
+android/**/build/
+android/local.properties
+.idea/
+*.iml
